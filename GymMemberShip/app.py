@@ -83,9 +83,7 @@ class GymManager:
       if len(a) == 6:
         userId = int(a[0])
 
-        self.customers[userId] = Member(
-          userId, a[1], a[2], a[4], a[3], a[5]
-        )
+        self.customers[userId] = Member(userId, a[1], a[2], a[4], a[3], a[5])
 
     f.close()
 
@@ -93,8 +91,7 @@ class GymManager:
     f = open("members.txt", "w")
 
     for uid, d in self.customers.items():
-      f.write(
-        f"{uid}|{d.name}|{d.phno}|{d.plan}|{d.joinDate}|{d.expiry}\n"
+      f.write( f"{uid}|{d.name}|{d.phno}|{d.plan}|{d.joinDate}|{d.expiry}\n"
       )
 
     f.close()
@@ -123,9 +120,7 @@ class GymManager:
 
     expiry = self.calcExpiry(joinDate, duration)
 
-    self.customers[userId] = Member(
-      userId, name, phno, joinDate, plan, expiry
-    )
+    self.customers[userId] = Member(userId, name, phno, joinDate, plan, expiry)
 
     self.saveMembers()
 
@@ -205,12 +200,12 @@ class GymManager:
       elif rem < 0:
         expiredList.append(f"Member ID: {userId} | Name: {member.name}")
 
-    print("\n===== EXPIRING MEMBERS =====")
+    print("EXPIRING MEMBERS")
 
     for member in expiryList:
       print(member)
 
-    print("\n===== EXPIRED MEMBERS =====")
+    print("EXPIRED MEMBERS")
 
     for member in expiredList:
       print(member)
@@ -236,13 +231,13 @@ class GymManager:
       print("Membership Expired! Access Denied.")
       return
 
-    f = open("checkins.txt", "a")
+    f = open("checkin.txt", "a")
     f.write(f"{userId}|{today}\n")
     f.close()
 
     print("Check-in Successful!")
 
-  def monthlyCheckIns(self):
+  def monthlyCheckIn(self):
     userId = int(input("Enter Member ID: "))
 
     if userId not in self.customers:
@@ -252,14 +247,14 @@ class GymManager:
     month = input("Enter Month (MM-YYYY): ")
     count = 0
 
-    f = open("checkins.txt", "a")
+    f = open("checkin.txt", "a")
     f.close()
 
-    f = open("checkins.txt", "r")
+    f = open("checkin.txt", "r")
 
     for line in f:
       a = line.strip().split("|")
-
+      print(a)
       if len(a) == 2 and int(a[0]) == userId:
         date = a[1].split("-")
 
@@ -292,7 +287,7 @@ class GymManager:
 
     f.close()
 
-    print("\nMonth:", month)
+    print("Month:", month)
     print("Total Revenue: Rs.", revenue)
 
   def activeMembers(self):
@@ -309,7 +304,7 @@ class GymManager:
       if self.convertDate(member.expiry) >= self.convertDate(today):
         active[member.plan] += 1
 
-    print("\n===== ACTIVE MEMBERS PER PLAN =====")
+    print("ACTIVE MEMBERS PER PLAN")
 
     for plan, count in active.items():
       print(f"{plan.title()}: {count}")
@@ -319,42 +314,34 @@ gym = GymManager()
 
 while True:
 
-  print("\n========== GYM MEMBERSHIP MANAGER ==========")
-  print("1. Register Member")
-  print("2. Renew Membership")
-  print("3. Expiry Report")
-  print("4. Check In")
-  print("5. Monthly Check-in Count")
-  print("6. Monthly Revenue")
-  print("7. Active Members Per Plan")
-  print("0. Exit")
+  print("Gym Membership Manager")
+  print("1.Register Member")
+  print("2.Renew Membership")
+  print("3.Expiry Report")
+  print("4.Check In")
+  print("5.Monthly Check-in Count")
+  print("6.Monthly Revenue")
+  print("7.Active Members Per Plan")
+  print("0.Exit")
 
-  choice = input("\nEnter Choice: ")
+  choice = input("Enter Choice: ")
 
   if choice == "1":
     gym.newEntry()
-
   elif choice == "2":
     gym.renewMembership()
-
   elif choice == "3":
     gym.nearingExpiry()
-
   elif choice == "4":
     gym.checkIn()
-
   elif choice == "5":
-    gym.monthlyCheckIns()
-
+    gym.monthlyCheckIn()
   elif choice == "6":
     gym.monthlyRevenue()
-
   elif choice == "7":
     gym.activeMembers()
-
   elif choice == "0":
     print("Thank You!")
     break
-
   else:
     print("Invalid Choice!")

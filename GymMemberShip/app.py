@@ -84,15 +84,13 @@ class GymManager:
         userId = int(a[0])
 
         self.customers[userId] = Member(userId, a[1], a[2], a[4], a[3], a[5])
-
     f.close()
 
   def saveMembers(self):
     f = open("members.txt", "w")
 
     for uid, d in self.customers.items():
-      f.write( f"{uid}|{d.name}|{d.phno}|{d.plan}|{d.joinDate}|{d.expiry}\n"
-      )
+      f.write( f"{uid}|{d.name}|{d.phno}|{d.plan}|{d.joinDate}|{d.expiry}\n")
 
     f.close()
 
@@ -254,7 +252,7 @@ class GymManager:
 
     for line in f:
       a = line.strip().split("|")
-      print(a)
+      
       if len(a) == 2 and int(a[0]) == userId:
         date = a[1].split("-")
 
@@ -278,10 +276,8 @@ class GymManager:
 
     for line in f:
       a = line.strip().split("|")
-
       if len(a) == 4:
         date = a[1].split("-")
-
         if date[1] + "-" + date[2] == month:
           revenue += int(a[3])
 
